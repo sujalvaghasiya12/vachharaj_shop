@@ -15,7 +15,12 @@ const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
         ref={ref}
         to={to}
         className={({ isActive, isPending }) =>
-          cn(className, isActive && activeClassName, isPending && pendingClassName)
+          cn(
+            "text-gray-300 hover:text-white transition-colors duration-300 px-4 py-2 rounded-md",
+            className,
+            isActive && cn("text-amber-400 font-semibold", activeClassName),
+            isPending && cn("opacity-50 animate-pulse", pendingClassName)
+          )
         }
         {...props}
       />
